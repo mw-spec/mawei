@@ -1,1 +1,179 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>笔记 on mawei</title><link>https://mawei.org.cn/categories/%E7%AC%94%E8%AE%B0/</link><description>Recent content in 笔记 on mawei</description><generator>Hugo -- gohugo.io</generator><language>zh-cn</language><copyright>mawei-blog</copyright><lastBuildDate>Thu, 08 Jan 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://mawei.org.cn/categories/%E7%AC%94%E8%AE%B0/index.xml" rel="self" type="application/rss+xml"/><item><title>今天成功搭好了blog</title><link>https://mawei.org.cn/p/%E4%BB%8A%E5%A4%A9%E6%88%90%E5%8A%9F%E6%90%AD%E5%A5%BD%E4%BA%86blog/</link><pubDate>Thu, 08 Jan 2026 00:00:00 +0000</pubDate><guid>https://mawei.org.cn/p/%E4%BB%8A%E5%A4%A9%E6%88%90%E5%8A%9F%E6%90%AD%E5%A5%BD%E4%BA%86blog/</guid><description>&lt;p&gt;经过3天的时间终于把博客搭建成功&lt;/p&gt;</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>笔记 on mawei</title><link>https://mawei.org.cn/categories/%E7%AC%94%E8%AE%B0/</link><description>Recent content in 笔记 on mawei</description><generator>Hugo -- gohugo.io</generator><language>zh-cn</language><copyright>mawei-blog</copyright><lastBuildDate>Thu, 08 Jan 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://mawei.org.cn/categories/%E7%AC%94%E8%AE%B0/index.xml" rel="self" type="application/rss+xml"/><item><title>今天成功搭好了blog</title><link>https://mawei.org.cn/p/%E4%BB%8A%E5%A4%A9%E6%88%90%E5%8A%9F%E6%90%AD%E5%A5%BD%E4%BA%86blog/</link><pubDate>Thu, 08 Jan 2026 00:00:00 +0000</pubDate><guid>https://mawei.org.cn/p/%E4%BB%8A%E5%A4%A9%E6%88%90%E5%8A%9F%E6%90%AD%E5%A5%BD%E4%BA%86blog/</guid><description>&lt;p&gt;经过3天的时间终于把博客搭建成功&lt;/p&gt;
+&lt;p&gt;从最开始的 Hugo 安装、主题配置，到后面的 GitHub 自动部署和独立域名绑定，中间遇到了不少问题。虽然花了一些时间，但也把静态博客从本地写作到线上访问的完整流程跑通了。&lt;/p&gt;
+&lt;p&gt;这篇文章主要记录本次搭建采用的方案、日常发文方法以及一些容易忽略的地方，方便以后维护和排查问题。&lt;/p&gt;
+&lt;h2 id="一最终采用的搭建方案"&gt;一、最终采用的搭建方案
+&lt;/h2&gt;&lt;p&gt;这次没有使用 WordPress，而是选择了静态博客方案：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;网站生成器&lt;/strong&gt;：Hugo&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;博客主题&lt;/strong&gt;：hugo-theme-stack&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;文章格式&lt;/strong&gt;：Markdown&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;代码托管&lt;/strong&gt;：GitHub&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;自动部署&lt;/strong&gt;：GitHub Actions&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;网站托管&lt;/strong&gt;：GitHub Pages&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;访问域名&lt;/strong&gt;：mawei.org.cn&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;静态博客不需要单独维护数据库，文章、图片和配置都可以直接保存在项目中，并且能够通过 Git 查看历史版本。&lt;/p&gt;
+&lt;p&gt;每次更新文章后，Hugo 会将 Markdown、主题和静态资源生成为 HTML 网页，再通过 GitHub Actions 发布到 GitHub Pages。&lt;/p&gt;
+&lt;p&gt;整体流程如下：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;span class="lnt"&gt;13
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;编写 Markdown 文章
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;本地预览并检查
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;运行 deploy.ps1
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;提交并推送到 GitHub main 分支
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;GitHub Actions 自动构建
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;发布到 gh-pages 分支
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;通过独立域名访问
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="二文章应该如何存放"&gt;二、文章应该如何存放
+&lt;/h2&gt;&lt;p&gt;所有文章都放在 &lt;code&gt;content/post&lt;/code&gt; 目录下，每篇文章单独建立一个文件夹：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;content/
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;└── post/
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; └── 文章目录名/
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; ├── index.md
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; └── 文章图片.png
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;文章开头通过 Front Matter 设置标题、日期、分类和标签。其中，&lt;code&gt;draft&lt;/code&gt; 用来控制文章是否为草稿：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;draft: true&lt;/code&gt;：草稿，正式构建时默认不会发布。&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;draft: false&lt;/code&gt;：正式文章，可以构建并发布。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;当前博客的文章链接采用 &lt;code&gt;/p/:slug/&lt;/code&gt; 规则，因此文章目录名还会影响最终 URL。目录名确定后尽量不要频繁修改，避免原来的文章链接失效。&lt;/p&gt;
+&lt;p&gt;如果文章需要插图，可以把图片与 &lt;code&gt;index.md&lt;/code&gt; 放在同一个目录中，然后使用相对路径引用：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-markdown" data-lang="markdown"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;![&lt;span class="nt"&gt;部署成功截图&lt;/span&gt;](&lt;span class="na"&gt;deploy.png&lt;/span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;这样文章和图片始终放在一起，后续整理、迁移和备份都会更方便。&lt;/p&gt;
+&lt;h2 id="三本地预览"&gt;三、本地预览
+&lt;/h2&gt;&lt;p&gt;写完文章后，可以先在博客根目录启动本地预览：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-powershell" data-lang="powershell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;hugo&lt;/span&gt; &lt;span class="n"&gt;server&lt;/span&gt; &lt;span class="n"&gt;-D&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;其中，&lt;code&gt;-D&lt;/code&gt; 表示同时显示草稿文章。启动后可以根据终端输出的地址，在浏览器中检查文章排版、目录、图片和代码块是否正常。&lt;/p&gt;
+&lt;h2 id="四使用-deployps1-一键上传"&gt;四、使用 deploy.ps1 一键上传
+&lt;/h2&gt;&lt;p&gt;为了省去每次手动执行 Git 命令的麻烦，我在项目根目录准备了 &lt;code&gt;deploy.ps1&lt;/code&gt; 脚本。&lt;/p&gt;
+&lt;p&gt;更新文章后，只需要在博客根目录运行：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-powershell" data-lang="powershell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;.\&lt;/span&gt;&lt;span class="n"&gt;deploy&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="py"&gt;ps1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;脚本会依次完成以下操作：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;检查本地是否能够使用 &lt;code&gt;hugo&lt;/code&gt; 命令。&lt;/li&gt;
+&lt;li&gt;如果检测到 Hugo，先执行一次本地构建，提前发现文章或配置错误。&lt;/li&gt;
+&lt;li&gt;提示输入本次提交的说明。&lt;/li&gt;
+&lt;li&gt;如果直接按回车，会自动使用当前时间作为提交信息。&lt;/li&gt;
+&lt;li&gt;执行 &lt;code&gt;git add .&lt;/code&gt;，将变更加入暂存区。&lt;/li&gt;
+&lt;li&gt;执行 &lt;code&gt;git commit&lt;/code&gt;，提交本次修改。&lt;/li&gt;
+&lt;li&gt;执行 &lt;code&gt;git push origin main&lt;/code&gt;，推送到 GitHub。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;脚本中的核心 Git 操作相当于：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-powershell" data-lang="powershell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;git&lt;/span&gt; &lt;span class="n"&gt;add&lt;/span&gt; &lt;span class="p"&gt;.&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;git&lt;/span&gt; &lt;span class="n"&gt;commit&lt;/span&gt; &lt;span class="n"&gt;-m&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;本次提交说明&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;git&lt;/span&gt; &lt;span class="n"&gt;push&lt;/span&gt; &lt;span class="n"&gt;origin&lt;/span&gt; &lt;span class="n"&gt;main&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;严格来说，&lt;code&gt;deploy.ps1&lt;/code&gt; 负责的是&lt;strong&gt;一键提交并推送源代码&lt;/strong&gt;，真正的线上构建和发布由 GitHub Actions 完成。&lt;/p&gt;
+&lt;p&gt;所以我现在的发文流程已经简化为：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;写好文章 → 本地预览 → 运行 deploy.ps1 → 输入提交说明 → 等待自动发布
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="五github-actions-自动部署"&gt;五、GitHub Actions 自动部署
+&lt;/h2&gt;&lt;p&gt;当代码被推送到 &lt;code&gt;main&lt;/code&gt; 分支后，GitHub Actions 会自动执行部署工作流：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;拉取博客源代码，并初始化可能存在的主题子模块。&lt;/li&gt;
+&lt;li&gt;安装 Hugo 0.154.3 Extended。&lt;/li&gt;
+&lt;li&gt;执行 &lt;code&gt;hugo --minify&lt;/code&gt; 构建网站。&lt;/li&gt;
+&lt;li&gt;将 &lt;code&gt;public&lt;/code&gt; 目录发布到 &lt;code&gt;gh-pages&lt;/code&gt; 分支。&lt;/li&gt;
+&lt;li&gt;写入 &lt;code&gt;mawei.org.cn&lt;/code&gt; 域名配置。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;本地和云端的 Hugo 版本应尽量保持一致，减少“本地显示正常、线上构建失败”的情况。Stack 主题涉及 Sass/SCSS 资源处理，因此工作流使用了 Extended 版本。&lt;/p&gt;
+&lt;p&gt;部署完成后，如果网站没有立即变化，可以先检查 GitHub 仓库的 Actions 页面，确认工作流是否执行成功，再检查浏览器缓存和域名解析。&lt;/p&gt;
+&lt;h2 id="六容易忽略的几个问题"&gt;六、容易忽略的几个问题
+&lt;/h2&gt;&lt;h3 id="1-不要直接修改-public-目录"&gt;1. 不要直接修改 public 目录
+&lt;/h3&gt;&lt;p&gt;&lt;code&gt;public&lt;/code&gt; 中保存的是 Hugo 自动生成的网页，下一次构建时可能被覆盖。&lt;/p&gt;
+&lt;p&gt;需要修改文章时，应该修改 &lt;code&gt;content&lt;/code&gt; 中的 Markdown 文件，而不是直接修改生成后的 HTML。&lt;/p&gt;
+&lt;h3 id="2-脚本中的-hugo-检查可能被跳过"&gt;2. 脚本中的 Hugo 检查可能被跳过
+&lt;/h3&gt;&lt;p&gt;&lt;code&gt;deploy.ps1&lt;/code&gt; 检查的是系统环境中的 &lt;code&gt;hugo&lt;/code&gt; 命令。&lt;/p&gt;
+&lt;p&gt;如果 Hugo 没有加入环境变量，脚本会提示找不到 Hugo并跳过本地构建检查，但仍然会继续执行 Git 提交和推送。&lt;/p&gt;
+&lt;p&gt;重要更新前，可以先手动运行：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-powershell" data-lang="powershell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;.\&lt;/span&gt;&lt;span class="n"&gt;hugo&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="py"&gt;exe&lt;/span&gt; &lt;span class="p"&gt;-&lt;/span&gt;&lt;span class="n"&gt;-minify&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;确认构建成功后，再执行一键部署。&lt;/p&gt;
+&lt;h3 id="3-独立域名需要保持一致"&gt;3. 独立域名需要保持一致
+&lt;/h3&gt;&lt;p&gt;&lt;code&gt;hugo.yaml&lt;/code&gt; 中的 &lt;code&gt;baseurl&lt;/code&gt;、&lt;code&gt;static/CNAME&lt;/code&gt; 和部署工作流中的 &lt;code&gt;cname&lt;/code&gt; 都与网站访问有关。&lt;/p&gt;
+&lt;p&gt;自动部署时保留 &lt;code&gt;cname&lt;/code&gt; 配置，可以避免每次发布后直接域名设置被覆盖。&lt;/p&gt;
+&lt;h3 id="4-本地预览正常不代表线上一定成功"&gt;4. 本地预览正常不代表线上一定成功
+&lt;/h3&gt;&lt;p&gt;线上发布前还需要确认：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;文章是否已经设置为 &lt;code&gt;draft: false&lt;/code&gt;。&lt;/li&gt;
+&lt;li&gt;图片路径和文件名的大小写是否正确。&lt;/li&gt;
+&lt;li&gt;主题文件是否完整提交。&lt;/li&gt;
+&lt;li&gt;GitHub Actions 是否构建成功。&lt;/li&gt;
+&lt;li&gt;域名解析和 HTTPS 是否正常。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;建站只是完成了内容沉淀的容器，真正有价值的是把每一次报错、每一次解题和每一次排查过程留下来。以后遇到相似问题时，可以直接回来查自己的记录，而不是重新踩一遍坑。&lt;/p&gt;</description></item></channel></rss>
