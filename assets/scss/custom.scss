@@ -1,0 +1,169 @@
+/* 博客自定义样式：覆盖主题默认值，不修改主题源码。删除本文件即可恢复默认外观 */
+
+/* ---------- 配色 ---------- */
+:root {
+    --body-background: #f3f6f7;
+    --accent-color: #0f766e;
+    --accent-color-darker: #115e59;
+    --accent-color-text: #fff;
+    --accent-soft: rgba(15, 118, 110, 0.1);
+    --body-text-color: #5b6770;
+
+    --card-text-color-main: #1b2529;
+    --card-text-color-secondary: #5b6770;
+    --card-text-color-tertiary: #64717a;
+
+    --section-separation: 26px;
+    --tag-border-radius: 6px;
+
+    --link-background-color: 15, 118, 110;
+    --link-background-opacity: 0.25;
+    --link-background-opacity-hover: 0.45;
+
+    --code-background-color: rgba(15, 118, 110, 0.1);
+    --code-text-color: #0b5f58;
+    --blockquote-background-color: #f1f7f6;
+    --tr-even-background-color: #f4f7f8;
+
+    &[data-scheme="dark"] {
+        --body-background: #0f1720;
+        --accent-color: #2dd4bf;
+        --accent-color-darker: #5eead4;
+        --accent-color-text: #06302c;
+        --accent-soft: rgba(45, 212, 191, 0.14);
+        --body-text-color: #a3b1bf;
+
+        --card-background: #18232f;
+        --card-background-selected: #223140;
+        --card-text-color-main: #e3eaf0;
+        --card-text-color-secondary: #a9b7c4;
+        --card-text-color-tertiary: #92a2b1;
+
+        --link-background-color: 45, 212, 191;
+
+        --code-background-color: rgba(45, 212, 191, 0.14);
+        --code-text-color: #7ce8d8;
+        --blockquote-background-color: #1d2b38;
+        --table-border-color: #34465a;
+        --tr-even-background-color: #1d2b38;
+    }
+}
+
+[data-scheme="light"] {
+    --pre-background-color: #f5f8f9;
+}
+
+[data-scheme="dark"] {
+    --pre-background-color: #111a23;
+}
+
+/* ---------- 首页卡片 ---------- */
+.article-list article {
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-l4);
+
+        .article-title a {
+            color: var(--accent-color);
+        }
+    }
+
+    .article-details {
+        padding: 22px 26px;
+        gap: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .article-list article,
+    .article-list article:hover {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* ---------- 分类与标签 ---------- */
+.article-category a {
+    padding: 4px 12px;
+    font-size: 1.3rem;
+}
+
+.tagCloud .tagCloud-tags a {
+    padding: 6px 14px;
+
+    &:hover {
+        color: var(--accent-color);
+    }
+}
+
+/* ---------- 文章目录 ---------- */
+.widget--toc #TableOfContents {
+    padding: 12px 0;
+    font-size: 1.45rem;
+    line-height: 1.5;
+
+    ul {
+        list-style: none;
+    }
+
+    li {
+        margin: 0;
+        padding: 0;
+
+        & > ul {
+            margin: 0;
+            padding-left: 14px;
+        }
+    }
+
+    li > a {
+        display: block;
+        padding: 4px 10px;
+        border-radius: 6px;
+        color: var(--card-text-color-secondary);
+
+        &:hover {
+            color: var(--accent-color);
+        }
+    }
+
+    /* 主题按原缩进给当前项设置了负边距，这里需要强制归零 */
+    li.active-class > a {
+        margin-left: 0 !important;
+        padding-left: 10px !important;
+        border-left: 0;
+        background-color: var(--accent-soft);
+        color: var(--accent-color);
+    }
+}
+
+/* ---------- 代码块 ---------- */
+.article-content {
+    .highlight,
+    & > pre,
+    li > pre {
+        margin-left: 0;
+        margin-right: 0;
+        width: 100%;
+        padding: 16px 18px;
+        border: 1px solid var(--card-separator-color);
+        border-radius: 8px;
+    }
+
+    /* 去掉语法高亮自带的底色，避免与代码块背景不一致 */
+    .highlight .chroma {
+        background-color: transparent !important;
+    }
+
+    .copyCodeButton {
+        top: 10px;
+        right: 10px;
+        padding: 5px 12px;
+    }
+
+    blockquote {
+        border-inline-start-color: var(--accent-color);
+    }
+}
