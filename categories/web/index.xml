@@ -1104,7 +1104,8 @@
 过滤了字母后用&lt;code&gt;?&lt;/code&gt;匹配
 payload&lt;code&gt;c=/???/????64 ????????&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;base64解密即得到flag&lt;/p&gt;
-&lt;h2 id="文件包含"&gt;文件包含
+&lt;h3 id="web56"&gt;web56
+&lt;/h3&gt;&lt;h2 id="文件包含"&gt;文件包含
 &lt;/h2&gt;&lt;h3 id="web78"&gt;web78
 &lt;/h3&gt;&lt;p&gt;源码使用 &lt;code&gt;include($file)&lt;/code&gt; 包含用户提交的文件，存在文件包含漏洞。直接包含 &lt;code&gt;flag.php&lt;/code&gt; 会执行 PHP，无法看到源码，因此利用 &lt;code&gt;php://filter&lt;/code&gt; 将文件内容进行 Base64 编码后输出。&lt;/p&gt;
 &lt;p&gt;Payload：&lt;/p&gt;
